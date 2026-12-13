@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadro de Tarefas – Kanban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="marca-icone" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <h1>Quadro de Tarefas</h1>
+        <p>Organize o que falta, o que está rolando e o que já foi entregue.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="lateral">
+      <section class="painel" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Nova tarefa</h2>
+        <form id="form-tarefa" novalidate>
+          <label for="titulo">Título
+            <input type="text" id="titulo" maxlength="80" required placeholder="Ex.: Entregar o trabalho de Web I">
+          </label>
+          <label for="descricao">Descrição
+            <textarea id="descricao" rows="3" maxlength="300" required placeholder="O que precisa ser feito?"></textarea>
+          </label>
+          <div class="linha">
+            <label for="prioridade">Prioridade
+              <select id="prioridade" required>
+                <option value="">Selecione</option>
+                <option value="baixa">Baixa</option>
+                <option value="media">Média</option>
+                <option value="alta">Alta</option>
+              </select>
+            </label>
+            <label for="prazo">Prazo
+              <input type="date" id="prazo" required>
+            </label>
+          </div>
+          <p id="erro-form" class="erro" role="alert" hidden></p>
+          <div class="acoes-form">
+            <button type="submit" id="btn-salvar" class="btn btn-principal">Adicionar tarefa</button>
+            <button type="button" id="btn-cancelar" class="btn btn-suave" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="painel" aria-labelledby="titulo-grafico">
+        <h2 id="titulo-grafico">Distribuição das tarefas</h2>
+        <div class="grafico-caixa"><canvas id="grafico-pizza" aria-label="Gráfico de pizza com a distribuição das tarefas" role="img"></canvas></div>
+      </section>
+    </aside>
+
+    <section class="quadro" aria-label="Quadro Kanban">
+      <article class="coluna" data-situacao="a-fazer">
+        <header class="coluna-topo">
+          <h2>A fazer</h2>
+          <span class="contador" id="contador-a-fazer">0</span>
+        </header>
+        <div class="lista" id="lista-a-fazer" data-situacao="a-fazer"></div>
+      </article>
+      <article class="coluna" data-situacao="em-andamento">
+        <header class="coluna-topo">
+          <h2>Em andamento</h2>
+          <span class="contador" id="contador-em-andamento">0</span>
+        </header>
+        <div class="lista" id="lista-em-andamento" data-situacao="em-andamento"></div>
+      </article>
+      <article class="coluna" data-situacao="concluidas">
+        <header class="coluna-topo">
+          <h2>Concluídas</h2>
+          <span class="contador" id="contador-concluidas">0</span>
+        </header>
+        <div class="lista" id="lista-concluidas" data-situacao="concluidas"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+  <script src="js/javascript.js"></script>
+</body>
+</html>
